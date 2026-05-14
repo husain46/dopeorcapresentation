@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DopeOrca — Premium Web Design Agency | Mumbai</title>
+  <meta name="description" content="DopeOrca builds premium websites for ambitious businesses worldwide. Based in Mumbai. Serving clients in UAE, UK, USA, and Australia.">
+  <meta property="og:title" content="DopeOrca — Premium Web Design">
+  <meta property="og:description" content="Websites that make businesses look world-class.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF8E7;
+      --sangria: #930500;
+      --cornflower: #95BBEA;
+      --dark: #1A0A00;
+      --mid: #5A2A00;
+      --sub: #8A6A50;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(255,248,231,0.97);
+      box-shadow: 0 1px 20px rgba(26,10,0,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.4s ease;
+    }
+
+    .nav-logo .dope { color: var(--sangria); }
+    .nav-logo .orca { color: var(--white); font-weight: 400; transition: color 0.4s ease; }
+    nav.scrolled .nav-logo .orca { color: var(--dark); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .nav-links a:hover { opacity: 0.65; }
+    nav.scrolled .nav-links a { color: var(--dark); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: rgba(255,255,255,0.9);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    nav.scrolled .hamburger span { background: var(--dark); }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--cream) !important; }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--cream) !important; }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu ul {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .mobile-menu ul a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu ul a:hover { color: var(--sangria); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: url('hero.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(0,0,0,0.05) 0%,
+        rgba(0,0,0,0.15) 60%,
+        rgba(26,10,0,0.7) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 60px;
+    }
+
+    .hero-location {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: rgba(255,248,231,0.8);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.3s forwards;
+      margin-bottom: 36px;
+    }
+
+    .hero-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 0.88;
+    }
+
+    .hero-svg-dope { display: block; overflow: visible; }
+    .hero-svg-orca { display: block; overflow: visible; margin-left: 8vw; }
+
+    .svg-text-dope,
+    .svg-text-orca {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-style: italic;
+      stroke: #FFF8E7;
+      stroke-width: 0.8;
+      fill: #FFF8E7;
+      fill-opacity: 0;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+    }
+
+    .svg-text-dope {
+      animation:
+        drawStroke 1.8s ease-in-out 0.8s forwards,
+        fillFade 0.6s ease 2.7s forwards;
+    }
+
+    .svg-text-orca {
+      animation:
+        drawStroke 1.8s ease-in-out 2.4s forwards,
+        fillFade 0.6s ease 4.3s forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fillFade {
+      to { fill-opacity: 1; }
+    }
+
+    .hero-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: #FFF8E7;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      margin-top: 44px;
+      animation: fadeInUp 0.8s ease 4.2s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 4.8s forwards;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--sangria);
+      color: var(--cream);
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #6e0400;
+      transform: scale(1.02);
+      box-shadow: 0 8px 28px rgba(147,5,0,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255,248,231,0.6);
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--dark);
+      transform: scale(1.02);
+    }
+
+    .hero-trust {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(255,248,231,0.6);
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 5.2s forwards;
+    }
+
+    /* Marquee */
+    .marquee-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: var(--sangria);
+      height: 44px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
+
+    .marquee-track span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--cream);
+      text-transform: uppercase;
+      padding-right: 48px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SHARED ── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--sangria);
+      text-align: center;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ── WORK ── */
+    #work {
+      background: var(--cream);
+      padding: 120px 0;
+    }
+
+    #work .section-title {
+      font-size: 52px;
+      color: var(--dark);
+      margin-top: 8px;
+      margin-bottom: 80px;
+    }
+
+    .case-study {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .case-study.flipped .cs-visual { order: 2; }
+    .case-study.flipped .cs-text { order: 1; }
+
+    .cs-visual {
+      height: 400px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 64px rgba(26,10,0,0.12);
+    }
+
+    .cs-visual-1 {
+      background: linear-gradient(135deg, #95BBEA 0%, #6A9ED4 100%);
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.12), 0 24px 64px rgba(149,187,234,0.25);
+    }
+
+    .cs-visual-2 {
+      background: linear-gradient(135deg, #D4956A 0%, #8B3A2A 100%);
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.12), 0 24px 64px rgba(212,149,106,0.2);
+    }
+
+    .cs-visual-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: rgba(255,255,255,0.95);
+      text-align: center;
+    }
+
+    .cs-visual-2 .cs-visual-label { font-size: 20px; }
+
+    .cs-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--sangria);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .cs-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .cs-body {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .cs-result {
+      display: inline-block;
+      background: rgba(34,139,34,0.08);
+      border: 1px solid rgba(34,139,34,0.22);
+      color: #228B22;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+    }
+
+    .cs-link {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--sangria);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .cs-link:hover { text-decoration: underline; opacity: 0.75; }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--dark);
+      padding: 120px 0;
+    }
+
+    #services .section-title {
+      font-size: 48px;
+      color: var(--cream);
+      max-width: 700px;
+      margin: 8px auto 64px;
+      line-height: 1.2;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: rgba(255,248,231,0.05);
+      border: 1px solid rgba(255,248,231,0.1);
+      border-radius: 12px;
+      padding: 40px 32px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(147,5,0,0.5);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .service-card.popular {
+      border-color: var(--sangria);
+      background: rgba(147,5,0,0.08);
+    }
+
+    .card-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .badge-starter { color: var(--cornflower); }
+    .badge-popular { color: var(--sangria); }
+    .badge-premium { color: #D4956A; }
+
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      color: var(--cream);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .card-price-inr {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid rgba(255,248,231,0.1);
+      margin: 20px 0;
+    }
+
+    .card-features {
+      list-style: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #C4906A;
+      line-height: 2.2;
+      margin-bottom: 32px;
+    }
+
+    .card-features li::before { content: '✓  '; }
+
+    .card-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-btn:hover { transform: scale(1.01); }
+
+    .card-btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,248,231,0.2);
+      color: var(--cream);
+    }
+
+    .card-btn-outline:hover { border-color: rgba(255,248,231,0.5); }
+
+    .card-btn-filled {
+      background: var(--sangria);
+      color: var(--cream);
+      border: 1px solid var(--sangria);
+    }
+
+    .card-btn-filled:hover {
+      background: #6e0400;
+      box-shadow: 0 8px 24px rgba(147,5,0,0.4);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--cream);
+      padding: 120px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-photo {
+      width: 420px;
+      height: 520px;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #2A1A0A 0%, #1A0A00 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .about-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px;
+      color: var(--sangria);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .about-photo-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .about-photo-note {
+      position: absolute;
+      bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .about-text .section-label { text-align: left; }
+
+    .about-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .about-tagline {
+      font-size: 16px;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .about-para {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(147,5,0,0.2);
+      padding: 20px 28px;
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: rgba(147,5,0,0.5); }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      color: var(--sangria);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      background: var(--cream);
+      padding: 100px 0;
+      border-top: 1px solid rgba(147,5,0,0.1);
+    }
+
+    #process .section-title {
+      font-size: 48px;
+      color: var(--dark);
+      margin: 8px 0 64px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-connector {
+      position: absolute;
+      top: 38px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 1px;
+      background: var(--sangria);
+      opacity: 0.2;
+      z-index: 0;
+    }
+
+    .process-step {
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      color: rgba(147,5,0,0.15);
+      line-height: 1;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .step-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--dark);
+      padding: 140px 0;
+      text-align: center;
+    }
+
+    #contact .section-label { margin-bottom: 20px; }
+
+    .contact-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 72px);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .contact-sub {
+      font-size: 18px;
+      color: var(--sub);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .btn-contact-primary {
+      background: var(--sangria);
+      color: var(--cream);
+      padding: 16px 40px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-contact-primary:hover {
+      background: #6e0400;
+      transform: scale(1.02);
+      box-shadow: 0 10px 32px rgba(147,5,0,0.45);
+    }
+
+    .btn-contact-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 16px 40px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255,248,231,0.2);
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-contact-outline:hover {
+      background: rgba(255,248,231,0.07);
+      transform: scale(1.02);
+    }
+
+    .contact-email {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+      margin-top: 40px;
+      display: block;
+    }
+
+    .contact-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #5A3A20;
+      letter-spacing: 2px;
+      display: block;
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D0500;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy,
+    .footer-location {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #5A3A20;
+    }
+
+    .footer-social {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--sub);
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      color: var(--sub);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover { color: var(--cream); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-tagline { font-size: 15px; padding: 0 24px; text-align: center; }
+      .hero-svg-wrap { align-items: center; }
+      .hero-svg-orca { margin-left: 6vw; }
+
+      .container { padding: 0 24px; }
+
+      #work { padding: 80px 0; }
+      #work .section-title { font-size: 34px; margin-bottom: 48px; }
+
+      .case-study {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 60px;
+      }
+
+      .case-study.flipped .cs-visual { order: 1; }
+      .case-study.flipped .cs-text { order: 2; }
+
+      .cs-visual { height: 220px; }
+      .cs-headline { font-size: 26px; }
+
+      #services { padding: 80px 0; }
+      #services .section-title { font-size: 32px; }
+      .cards-grid { grid-template-columns: 1fr; }
+
+      #about { padding: 80px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-photo { width: 100%; height: 280px; }
+      .about-name { font-size: 40px; }
+
+      #process { padding: 80px 0; }
+      #process .section-title { font-size: 32px; margin-bottom: 48px; }
+      .process-steps { grid-template-columns: 1fr; gap: 36px; }
+      .process-connector { display: none; }
+      .process-step {
+        padding: 0 0 0 24px;
+        border-left: 2px solid rgba(147,5,0,0.2);
+      }
+
+      #contact { padding: 100px 0; }
+      .contact-buttons { flex-direction: column; align-items: center; }
+      .btn-contact-primary,
+      .btn-contact-outline { width: 260px; text-align: center; }
+
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .about-stats { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="dope">DOPE</span><span class="orca">ORCA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#work" class="mobile-link">Work</a></li>
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-location">DopeOrca — Mumbai</p>
+
+      <div class="hero-svg-wrap">
+        <svg class="hero-svg-dope"
+          viewBox="0 0 540 175"
+          width="clamp(260px, 48vw, 540px)"
+          height="auto"
+          aria-hidden="true">
+          <text class="svg-text-dope" x="8" y="155" font-size="162">Dope</text>
+        </svg>
+        <svg class="hero-svg-orca"
+          viewBox="0 0 540 175"
+          width="clamp(260px, 48vw, 540px)"
+          height="auto"
+          aria-hidden="true">
+          <text class="svg-text-orca" x="8" y="155" font-size="162">Orca</text>
+        </svg>
+      </div>
+
+      <p class="hero-tagline">Websites that make businesses look world-class</p>
+
+      <div class="hero-buttons">
+        <a href="#work" class="btn-primary">See Our Work</a>
+        <a href="#contact" class="btn-outline">Book a Free Call</a>
+      </div>
+
+      <p class="hero-trust">Trusted by businesses in Mumbai &amp; UAE</p>
+    </div>
+
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>PREMIUM WEB DESIGN &nbsp;&middot;&nbsp; UI/UX SYSTEMS &nbsp;&middot;&nbsp; LANDING PAGES &nbsp;&middot;&nbsp; DASHBOARDS &nbsp;&middot;&nbsp; REDESIGNS &nbsp;&middot;&nbsp; MUMBAI &nbsp;&middot;&nbsp; GLOBAL &nbsp;&middot;&nbsp; PREMIUM WEB DESIGN &nbsp;&middot;&nbsp; UI/UX SYSTEMS &nbsp;&middot;&nbsp; LANDING PAGES &nbsp;&middot;&nbsp; DASHBOARDS &nbsp;&middot;&nbsp; REDESIGNS &nbsp;&middot;&nbsp; MUMBAI &nbsp;&middot;&nbsp; GLOBAL &nbsp;&middot;&nbsp;</span>
+        <span>PREMIUM WEB DESIGN &nbsp;&middot;&nbsp; UI/UX SYSTEMS &nbsp;&middot;&nbsp; LANDING PAGES &nbsp;&middot;&nbsp; DASHBOARDS &nbsp;&middot;&nbsp; REDESIGNS &nbsp;&middot;&nbsp; MUMBAI &nbsp;&middot;&nbsp; GLOBAL &nbsp;&middot;&nbsp; PREMIUM WEB DESIGN &nbsp;&middot;&nbsp; UI/UX SYSTEMS &nbsp;&middot;&nbsp; LANDING PAGES &nbsp;&middot;&nbsp; DASHBOARDS &nbsp;&middot;&nbsp; REDESIGNS &nbsp;&middot;&nbsp; MUMBAI &nbsp;&middot;&nbsp; GLOBAL &nbsp;&middot;&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="container">
+      <span class="section-label">Selected Work</span>
+      <h2 class="section-title">Two projects. Two transformations.</h2>
+
+      <div class="case-study reveal">
+        <div class="cs-visual cs-visual-1">
+          <span class="cs-visual-label">srichandclasses.com</span>
+        </div>
+        <div class="cs-text">
+          <span class="cs-tag">Education · Mumbai · 2024</span>
+          <h3 class="cs-headline">From zero digital presence to a website that commands respect</h3>
+          <p class="cs-body">Srichand Classes is one of Mumbai's most established coaching centers — but their online presence didn't match their reputation. Students couldn't find them properly online, and the brand felt stuck in another decade. We built a complete modern web presence from scratch. Fast, mobile-first, and professional enough to be proud of.</p>
+          <span class="cs-result">✓ Client delighted · Modern presence established</span>
+          <a href="https://srichandclasses.com" target="_blank" rel="noopener" class="cs-link">Visit srichandclasses.com →</a>
+        </div>
+      </div>
+
+      <div class="case-study flipped reveal">
+        <div class="cs-text">
+          <span class="cs-tag">Electricals · Mumbai · 2024</span>
+          <h3 class="cs-headline">A complete UI/UX transformation — from outdated to impressive</h3>
+          <p class="cs-body">Noor Electricals had a working business but a website that was letting them down. Outdated design, poor mobile experience, and a UI that made a legitimate company look untrustworthy. We redesigned everything — clean, modern, and professional. The kind of site you're actually proud to hand out as a business card.</p>
+          <span class="cs-result">✓ Complete redesign · Client proud to share it</span>
+          <a href="https://noor-electricals.vercel.app" target="_blank" rel="noopener" class="cs-link">Visit noor-electricals.vercel.app →</a>
+        </div>
+        <div class="cs-visual cs-visual-2">
+          <span class="cs-visual-label">noor-electricals.vercel.app</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">What We Build</span>
+      <h2 class="section-title">Premium web experiences for ambitious businesses</h2>
+
+      <div class="cards-grid">
+        <div class="service-card reveal">
+          <span class="card-badge badge-starter">STARTER</span>
+          <div class="card-price">$500 – $800</div>
+          <span class="card-price-inr">₹41,500 – ₹66,400</span>
+          <hr class="card-divider">
+          <ul class="card-features">
+            <li>5-page website</li>
+            <li>Mobile responsive</li>
+            <li>Basic SEO setup</li>
+            <li>Contact + WhatsApp integration</li>
+            <li>Delivered in 10 days</li>
+          </ul>
+          <a href="#contact" class="card-btn card-btn-outline">Get Started →</a>
+        </div>
+
+        <div class="service-card popular reveal" style="transition-delay:0.1s">
+          <span class="card-badge badge-popular">MOST POPULAR</span>
+          <div class="card-price">$1,200 – $2,000</div>
+          <span class="card-price-inr">₹99,600 – ₹1,66,000</span>
+          <hr class="card-divider">
+          <ul class="card-features">
+            <li>8–10 page website</li>
+            <li>Custom UI design</li>
+            <li>Advanced animations</li>
+            <li>Lead capture integrations</li>
+            <li>Blog/CMS setup</li>
+            <li>Delivered in 18 days</li>
+          </ul>
+          <a href="#contact" class="card-btn card-btn-filled">Get Started →</a>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <span class="card-badge badge-premium">PREMIUM</span>
+          <div class="card-price">$3,000 – $5,000</div>
+          <span class="card-price-inr">₹2,49,000 – ₹4,15,000</span>
+          <hr class="card-divider">
+          <ul class="card-features">
+            <li>Full brand-level experience</li>
+            <li>Custom design system</li>
+            <li>Dashboard or client portal</li>
+            <li>Analytics + conversion tracking</li>
+            <li>30-day post-launch support</li>
+            <li>Delivered in 30 days</li>
+          </ul>
+          <a href="#contact" class="card-btn card-btn-outline">Get Started →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid reveal">
+        <div class="about-photo" id="aboutPhoto">
+          <span class="about-initials">SK</span>
+          <span class="about-photo-name">Shahid Khan</span>
+          <span class="about-photo-note">[ Photo coming soon ]</span>
+        </div>
+        <div class="about-text">
+          <span class="section-label" style="text-align:left">Founder</span>
+          <h2 class="about-name">Shahid Khan</h2>
+          <p class="about-tagline">18 years old. Mumbai-based. Building world-class digital experiences for businesses globally.</p>
+          <p class="about-para">I started DopeOrca with one belief — that every business deserves a website that actually reflects the quality of what they do. Most businesses are far better than their websites suggest. That gap is what I fix.</p>
+          <p class="about-para">I work with ambitious businesses in India, UAE, UK, and beyond — handling everything from design to development to delivery. No teams, no handoffs, no excuses. Just premium work, delivered on time.</p>
+          <p class="about-para">Every project I take on is treated like it is my own business on the line. Because it is.</p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-number">2</span>
+              <span class="stat-label">Projects Delivered</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Client Satisfaction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Simple process. Premium result.</h2>
+
+      <div class="process-steps">
+        <div class="process-connector"></div>
+
+        <div class="process-step reveal">
+          <span class="step-number">01</span>
+          <h3 class="step-title">DISCOVERY</h3>
+          <p class="step-body">We talk for 20 minutes. I understand your business, your goals, and what your current website is costing you.</p>
+        </div>
+
+        <div class="process-step reveal" style="transition-delay:0.1s">
+          <span class="step-number">02</span>
+          <h3 class="step-title">PROPOSAL</h3>
+          <p class="step-body">You get one clear proposal — one package recommendation, one price, one timeline. No confusion, no upselling.</p>
+        </div>
+
+        <div class="process-step reveal" style="transition-delay:0.2s">
+          <span class="step-number">03</span>
+          <h3 class="step-title">BUILD</h3>
+          <p class="step-body">I design and develop your website. Updates every few days. You're always in the loop. Two rounds of revisions included.</p>
+        </div>
+
+        <div class="process-step reveal" style="transition-delay:0.3s">
+          <span class="step-number">04</span>
+          <h3 class="step-title">LAUNCH</h3>
+          <p class="step-body">Your site goes live. I handle everything — hosting, domain, final testing. You just share the link.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label reveal">Let's Work Together</span>
+      <h2 class="contact-headline reveal">Ready to look world-class?</h2>
+      <p class="contact-sub reveal">Book a free 20-minute discovery call. No pitch — just a real conversation about your business.</p>
+
+      <div class="contact-buttons reveal">
+        <a href="https://calendly.com/shahidkhan-dopeorca" target="_blank" rel="noopener" class="btn-contact-primary">Book a Call</a>
+        <a href="https://wa.me/918779009398" target="_blank" rel="noopener" class="btn-contact-outline">WhatsApp Us</a>
+      </div>
+
+      <span class="contact-email reveal">dopeorca@gmail.com</span>
+      <span class="contact-meta reveal">Based in Mumbai · Serving clients in UAE, UK, USA, Australia &amp; beyond</span>
+      <span class="contact-meta reveal" style="transition-delay:0.1s">Response within 24 hours</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">DopeOrca © 2025</span>
+        <span class="footer-location">Mumbai, India</span>
+        <div class="footer-social">
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NAVBAR SCROLL
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    // HAMBURGER
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // SCROLL REVEAL
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // SVG DASH LENGTH — recalculate after fonts load for accurate stroke animation
+    document.fonts.ready.then(() => {
+      ['svg-text-dope', 'svg-text-orca'].forEach(cls => {
+        const el = document.querySelector('.' + cls);
+        if (!el) return;
+        try {
+          const len = Math.ceil(el.getComputedTextLength()) + 150;
+          // Remove existing animation, set correct dasharray, then re-apply
+          el.style.animation = 'none';
+          el.style.strokeDasharray = len;
+          el.style.strokeDashoffset = len;
+          // Force reflow
+          void el.getBoundingClientRect();
+          el.style.animation = '';
+        } catch (e) {}
+      });
+    });
+  </script>
+</body>
+</html>
