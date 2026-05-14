@@ -518,7 +518,7 @@
       line-height: 1.1;
     }
 
-    .card-price-inr {
+    .card-price-sub {
       font-family: 'DM Sans', sans-serif;
       font-size: 13px;
       color: var(--sub);
@@ -692,7 +692,7 @@
     #process .section-title {
       font-size: 48px;
       color: var(--dark);
-      margin: 8px 0 64px;
+      margin: 8px 0 16px;
     }
 
     .process-steps {
@@ -945,6 +945,449 @@
 
       .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
       .about-stats { gap: 12px; }
+      .contact-form { gap: 12px; }
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea { font-size: 16px; }
+    }
+
+    /* ── CARD DESC ── */
+    .card-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+
+    .btn-card {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-card:hover { transform: scale(1.01); }
+
+    .btn-card-outline {
+      background: transparent;
+      border: 1px solid rgba(255,248,231,0.2);
+      color: var(--cream);
+    }
+
+    .btn-card-outline:hover { border-color: rgba(255,248,231,0.5); }
+
+    .btn-card-filled {
+      background: var(--sangria);
+      color: var(--cream);
+      border: 1px solid var(--sangria);
+    }
+
+    .btn-card-filled:hover {
+      background: #6e0400;
+      box-shadow: 0 8px 24px rgba(147,5,0,0.4);
+    }
+
+    .cards-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--sub);
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-divider {
+      border: none;
+      border-top: 1px solid rgba(255,248,231,0.08);
+      margin: 48px auto;
+      max-width: 560px;
+    }
+
+    .contact-form-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--sangria);
+      text-align: center;
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .contact-form {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: rgba(255,248,231,0.04);
+      border: 1px solid rgba(255,248,231,0.12);
+      color: var(--cream);
+      padding: 15px 18px;
+      border-radius: 10px;
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { border-color: #930500; }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,248,231,0.3); }
+
+    .contact-form select {
+      background-color: rgba(255,248,231,0.04);
+      cursor: pointer;
+    }
+
+    .contact-form .select-wrapper select { padding: 15px 44px 15px 18px; }
+
+    .contact-form select option { background: #1A0A00; color: var(--cream); }
+
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+
+    .contact-form-submit {
+      background: var(--sangria);
+      color: var(--cream);
+      padding: 16px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form-submit:hover {
+      background: #7A0400;
+      transform: scale(1.01);
+      box-shadow: 0 8px 24px rgba(147,5,0,0.4);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .field-error { animation: shake 0.4s ease; border-color: rgba(147,5,0,0.7) !important; }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 48px 0 16px;
+    }
+
+    .form-success .success-check {
+      font-size: 56px;
+      color: #22c55e;
+      display: block;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .form-success .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .form-success .success-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--sub);
+      line-height: 1.8;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .success-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: rgba(255,248,231,0.3);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ── HERO SUBTEXT ── */
+    .hero-subtext {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,248,231,0.65);
+      letter-spacing: 0.3px;
+      opacity: 0;
+      margin-top: 10px;
+      animation: fadeInUp 0.8s ease 4.6s forwards;
+      max-width: 480px;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    /* ── CONTACT EXTRAS ── */
+    .contact-not-sure {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(255,248,231,0.5);
+      text-align: center;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .contact-biz-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+      text-align: center;
+      max-width: 480px;
+      margin: 16px auto 0;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ── FORM INTRO ── */
+    .form-intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-style: italic;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .form-intro-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    /* ── SELECT WRAPPER ── */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper select { width: 100%; }
+
+    .select-wrapper .select-arrow {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-form .select-wrapper select {
+      background-image: none;
+      padding-right: 40px;
+    }
+
+    .contact-form .select-wrapper select:hover {
+      border-color: rgba(147,5,0,0.5);
+    }
+
+    /* ── PRE-FOOTER ── */
+    .pre-footer {
+      background: #0D0500;
+      padding: 48px 0;
+      border-top: 1px solid rgba(255,248,231,0.05);
+      border-bottom: 1px solid rgba(255,248,231,0.05);
+      text-align: center;
+    }
+
+    .pre-footer-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: var(--sub);
+    }
+
+    .pre-footer-cta {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--cream);
+      margin-top: 8px;
+    }
+
+    .pre-footer-btn {
+      display: inline-block;
+      border: 1px solid rgba(255,248,231,0.15);
+      color: var(--cream);
+      background: transparent;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      text-decoration: none;
+      margin-top: 24px;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .pre-footer-btn:hover {
+      border-color: rgba(255,248,231,0.4);
+      background: rgba(255,248,231,0.05);
+      transform: scale(1.02);
+    }
+
+    /* ── PROCESS CLOSING ── */
+    .process-closing {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-style: italic;
+      color: var(--sangria);
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .form-intro-title { font-size: 26px; }
+      .process-closing { font-size: 28px; margin-top: 40px; }
+      .pre-footer-text { font-size: 14px; padding: 0 8px; }
+      .pre-footer-cta { font-size: 24px; }
+    }
+
+    /* ── PROCESS SUBTITLE ── */
+    .process-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    /* ── ABOUT GUARANTEE ── */
+    .about-guarantee {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--sub);
+      margin-top: 28px;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT WA SECTION ── */
+    .contact-wa-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .btn-whatsapp {
+      background: #930500;
+      color: #FFF8E7;
+      padding: 18px 48px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: #7A0400;
+      transform: scale(1.02);
+      box-shadow: 0 10px 32px rgba(147,5,0,0.3);
+    }
+
+    .contact-wa-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,248,231,0.4);
+      letter-spacing: 2px;
+      text-align: center;
+      margin-top: 16px;
+      text-transform: uppercase;
+    }
+
+    .contact-noweb-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--sub);
+      text-align: center;
+      max-width: 460px;
+      margin: 24px auto 0;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT FORM SECTION ── */
+    #contact-form {
+      background: #110800;
+      padding: 100px 0;
+      border-top: 2px solid rgba(147,5,0,0.2);
+      text-align: center;
+    }
+
+    .contact-form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-style: italic;
+      color: var(--cream);
+      margin: 8px 0 16px;
+    }
+
+    .contact-form-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--sub);
+      margin-bottom: 48px;
+    }
+
+    /* ── SUCCESS WA LINK ── */
+    .success-wa-link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: #25D366;
+      text-align: center;
+      display: block;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+
+    .success-wa-link:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .btn-whatsapp { padding: 16px 28px; font-size: 14px; }
+      #contact-form { padding: 80px 0; }
+      .contact-form-title { font-size: 32px; }
+      .process-subtitle { font-size: 14px; margin-bottom: 40px; }
     }
   </style>
 </head>
@@ -1000,14 +1443,15 @@
         </svg>
       </div>
 
-      <p class="hero-tagline">Websites that make businesses look world-class</p>
+      <p class="hero-tagline">Your business deserves to be seen for what it truly is.</p>
+      <p class="hero-subtext">We build premium websites that make the right people stop, look, and reach out.</p>
 
       <div class="hero-buttons">
         <a href="#work" class="btn-primary">See Our Work</a>
         <a href="#contact" class="btn-outline">Book a Free Call</a>
       </div>
 
-      <p class="hero-trust">Trusted by businesses in Mumbai &amp; UAE</p>
+      <p class="hero-trust">Mumbai-based &middot; Working globally</p>
     </div>
 
     <div class="marquee-bar">
@@ -1022,7 +1466,7 @@
   <section id="work">
     <div class="container">
       <span class="section-label">Selected Work</span>
-      <h2 class="section-title">Two projects. Two transformations.</h2>
+      <h2 class="section-title">Real businesses. Real results. No fluff.</h2>
 
       <div class="case-study reveal">
         <div class="cs-visual cs-visual-1">
@@ -1031,7 +1475,7 @@
         <div class="cs-text">
           <span class="cs-tag">Education · Mumbai · 2024</span>
           <h3 class="cs-headline">From zero digital presence to a website that commands respect</h3>
-          <p class="cs-body">Srichand Classes is one of Mumbai's most established coaching centers — but their online presence didn't match their reputation. Students couldn't find them properly online, and the brand felt stuck in another decade. We built a complete modern web presence from scratch. Fast, mobile-first, and professional enough to be proud of.</p>
+          <p class="cs-body">Srichand Classes has been shaping futures in Mumbai for years — a coaching center with a reputation built on results, trust, and thousands of students. As they grew, they needed a digital presence that matched the seriousness of what they had built. We came in and created exactly that — a modern, fast, mobile-first website that proudly represents everything they stand for.</p>
           <span class="cs-result">✓ Client delighted · Modern presence established</span>
           <a href="https://srichandclasses.com" target="_blank" rel="noopener" class="cs-link">Visit srichandclasses.com →</a>
         </div>
@@ -1041,7 +1485,7 @@
         <div class="cs-text">
           <span class="cs-tag">Electricals · Mumbai · 2024</span>
           <h3 class="cs-headline">A complete UI/UX transformation — from outdated to impressive</h3>
-          <p class="cs-body">Noor Electricals had a working business but a website that was letting them down. Outdated design, poor mobile experience, and a UI that made a legitimate company look untrustworthy. We redesigned everything — clean, modern, and professional. The kind of site you're actually proud to hand out as a business card.</p>
+          <p class="cs-body">Noor Electricals is a trusted name in Mumbai's electricals space — a business built on quality work and real client relationships. As they expanded, they wanted their online presence to reflect the professionalism they bring to every project. We redesigned their entire web experience — clean, modern, and built to make the right first impression.</p>
           <span class="cs-result">✓ Complete redesign · Client proud to share it</span>
           <a href="https://noor-electricals.vercel.app" target="_blank" rel="noopener" class="cs-link">Visit noor-electricals.vercel.app →</a>
         </div>
@@ -1061,8 +1505,7 @@
       <div class="cards-grid">
         <div class="service-card reveal">
           <span class="card-badge badge-starter">STARTER</span>
-          <div class="card-price">$500 – $800</div>
-          <span class="card-price-inr">₹41,500 – ₹66,400</span>
+          <p class="card-desc">Everything you need to get online professionally. Clean, fast, and built to make a strong first impression — live in 10 days.</p>
           <hr class="card-divider">
           <ul class="card-features">
             <li>5-page website</li>
@@ -1071,13 +1514,12 @@
             <li>Contact + WhatsApp integration</li>
             <li>Delivered in 10 days</li>
           </ul>
-          <a href="#contact" class="card-btn card-btn-outline">Get Started →</a>
+          <a href="https://wa.me/918779009398?text=Hi%20DopeOrca%2C%20I'm%20interested%20in%20the%20Launchpad%20package.%20Can%20you%20give%20me%20a%20custom%20quote%3F" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-outline">Get a Custom Quote →</a>
         </div>
 
         <div class="service-card popular reveal" style="transition-delay:0.1s">
           <span class="card-badge badge-popular">MOST POPULAR</span>
-          <div class="card-price">$1,200 – $2,000</div>
-          <span class="card-price-inr">₹99,600 – ₹1,66,000</span>
+          <p class="card-desc">A fully custom-designed website with advanced features to grow your brand, capture leads, and establish real authority online.</p>
           <hr class="card-divider">
           <ul class="card-features">
             <li>8–10 page website</li>
@@ -1087,13 +1529,12 @@
             <li>Blog/CMS setup</li>
             <li>Delivered in 18 days</li>
           </ul>
-          <a href="#contact" class="card-btn card-btn-filled">Get Started →</a>
+          <a href="https://wa.me/918779009398?text=Hi%20DopeOrca%2C%20I'm%20interested%20in%20the%20Authority%20package.%20Can%20you%20give%20me%20a%20custom%20quote%3F" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-filled">Get a Custom Quote →</a>
         </div>
 
         <div class="service-card reveal" style="transition-delay:0.2s">
           <span class="card-badge badge-premium">PREMIUM</span>
-          <div class="card-price">$3,000 – $5,000</div>
-          <span class="card-price-inr">₹2,49,000 – ₹4,15,000</span>
+          <p class="card-desc">A world-class digital presence — custom design systems, advanced functionality, and 30 days of hands-on post-launch support.</p>
           <hr class="card-divider">
           <ul class="card-features">
             <li>Full brand-level experience</li>
@@ -1103,9 +1544,10 @@
             <li>30-day post-launch support</li>
             <li>Delivered in 30 days</li>
           </ul>
-          <a href="#contact" class="card-btn card-btn-outline">Get Started →</a>
+          <a href="https://wa.me/918779009398?text=Hi%20DopeOrca%2C%20I'm%20interested%20in%20the%20Premium%20Presence%20package.%20Can%20you%20give%20me%20a%20custom%20quote%3F" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-outline">Get a Custom Quote →</a>
         </div>
       </div>
+      <p class="cards-note">Every project is quoted individually based on your specific needs and goals.</p>
     </div>
   </section>
 
@@ -1121,10 +1563,10 @@
         <div class="about-text">
           <span class="section-label" style="text-align:left">Founder</span>
           <h2 class="about-name">Shahid Khan</h2>
-          <p class="about-tagline">18 years old. Mumbai-based. Building world-class digital experiences for businesses globally.</p>
-          <p class="about-para">I started DopeOrca with one belief — that every business deserves a website that actually reflects the quality of what they do. Most businesses are far better than their websites suggest. That gap is what I fix.</p>
-          <p class="about-para">I work with ambitious businesses in India, UAE, UK, and beyond — handling everything from design to development to delivery. No teams, no handoffs, no excuses. Just premium work, delivered on time.</p>
-          <p class="about-para">Every project I take on is treated like it is my own business on the line. Because it is.</p>
+          <p class="about-tagline">Every business has a story worth telling. We make sure the world sees it.</p>
+          <p class="about-para">I started DopeOrca because I kept seeing the same thing — brilliant businesses, incredible people, real results — held back by a website that didn't do them justice. That gap bothered me. So I decided to fix it.</p>
+          <p class="about-para">When you work with DopeOrca, you are not hiring a faceless agency. You are working directly with me — one person who is fully committed to understanding your business, your customers, and what you actually need. Every decision, every pixel, every word on your site gets my personal attention.</p>
+          <p class="about-para">Whether you are just starting out or ready to take things to the next level — if your business is serious, I am serious about representing it properly online.</p>
           <div class="about-stats">
             <div class="stat-card">
               <span class="stat-number">2</span>
@@ -1135,6 +1577,7 @@
               <span class="stat-label">Client Satisfaction</span>
             </div>
           </div>
+          <p class="about-guarantee">Every email gets a personal reply. Every project gets full attention. That's the DopeOrca guarantee.</p>
         </div>
       </div>
     </div>
@@ -1145,6 +1588,7 @@
     <div class="container">
       <span class="section-label">How It Works</span>
       <h2 class="section-title">Simple process. Premium result.</h2>
+      <p class="process-subtitle reveal">We keep it simple so you can focus on your business.</p>
 
       <div class="process-steps">
         <div class="process-connector"></div>
@@ -1173,26 +1617,119 @@
           <p class="step-body">Your site goes live. I handle everything — hosting, domain, final testing. You just share the link.</p>
         </div>
       </div>
+      <p class="process-closing reveal">Simple on your end. Serious on ours.</p>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT — Section A: CTA -->
   <section id="contact">
     <div class="container">
       <span class="section-label reveal">Let's Work Together</span>
-      <h2 class="contact-headline reveal">Ready to look world-class?</h2>
-      <p class="contact-sub reveal">Book a free 20-minute discovery call. No pitch — just a real conversation about your business.</p>
+      <h2 class="contact-headline reveal">Let's build something you're proud of.</h2>
+      <p class="contact-sub reveal">Whether you have a clear brief or just an idea — reach out. We will figure out the rest together.</p>
 
-      <div class="contact-buttons reveal">
-        <a href="https://calendly.com/shahidkhan-dopeorca" target="_blank" rel="noopener" class="btn-contact-primary">Book a Call</a>
-        <a href="https://wa.me/918779009398" target="_blank" rel="noopener" class="btn-contact-outline">WhatsApp Us</a>
+      <p class="contact-not-sure reveal">Not sure what you need? That's completely fine.</p>
+
+      <div class="contact-wa-wrap reveal">
+        <a href="https://wa.me/918779009398?text=Hi%20Shahid%2C%20I%20found%20DopeOrca%20and%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.533 5.858L.073 23.927l6.224-1.435A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.802 9.802 0 01-5.001-1.368l-.36-.214-3.7.853.882-3.596-.235-.371A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/>
+          </svg>
+          Let's Talk on WhatsApp
+        </a>
+        <p class="contact-wa-note">We respond within a few hours</p>
       </div>
-
-      <span class="contact-email reveal">dopeorca@gmail.com</span>
-      <span class="contact-meta reveal">Based in Mumbai · Serving clients in UAE, UK, USA, Australia &amp; beyond</span>
-      <span class="contact-meta reveal" style="transition-delay:0.1s">Response within 24 hours</span>
     </div>
   </section>
+
+  <!-- CONTACT — Section B: Form -->
+  <section id="contact-form">
+    <div class="container">
+      <span class="section-label reveal">Send a Message</span>
+      <h2 class="contact-form-title reveal">Tell us about your project.</h2>
+      <p class="contact-form-subtitle reveal">Fill in what you can. Even a few lines is enough to get started.</p>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <input type="text" id="fieldName" name="name" placeholder="Your full name" autocomplete="name">
+        <input type="email" id="fieldEmail" name="email" placeholder="your@email.com" autocomplete="email">
+        <input type="text" id="fieldBusiness" name="business" placeholder="Your business name" autocomplete="organization">
+        <div class="select-wrapper">
+          <select id="fieldCountry" name="country">
+            <option value="" disabled selected>Where are you based?</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>United Kingdom</option>
+            <option>UAE</option>
+            <option>Australia</option>
+            <option>Canada</option>
+            <option>Singapore</option>
+            <option>New Zealand</option>
+            <option>Ireland</option>
+            <option>South Africa</option>
+            <option>Nigeria</option>
+            <option>Ghana</option>
+            <option>Kenya</option>
+            <option>Philippines</option>
+            <option>Malaysia</option>
+            <option>Hong Kong</option>
+            <option>Pakistan</option>
+            <option>Bahrain</option>
+            <option>Qatar</option>
+            <option>Kuwait</option>
+            <option>Oman</option>
+            <option>Jamaica</option>
+            <option>Other</option>
+            <option value="not_sure">Not sure / Prefer not to say</option>
+          </select>
+          <span class="select-arrow"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 7L11 1" stroke="rgba(255,248,231,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="select-wrapper">
+          <select id="fieldNeed" name="need">
+            <option value="" disabled selected>What are you looking for?</option>
+            <option>New Website</option>
+            <option>Website Redesign</option>
+            <option>Landing Page</option>
+            <option>UI/UX Design</option>
+            <option>Dashboard</option>
+            <option>Other</option>
+            <option value="not_sure">Not sure yet — need advice</option>
+          </select>
+          <span class="select-arrow"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 7L11 1" stroke="rgba(255,248,231,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="select-wrapper">
+          <select id="fieldBudget" name="budget">
+            <option value="" disabled selected>What's your approximate budget?</option>
+            <option>$500–$800 (Launchpad)</option>
+            <option>$1,200–$2,000 (Authority)</option>
+            <option>$3,000–$5,000 (Premium)</option>
+            <option>Not sure yet</option>
+            <option value="not_sure">Not sure yet — let's talk</option>
+          </select>
+          <span class="select-arrow"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 7L11 1" stroke="rgba(255,248,231,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </div>
+        <textarea id="fieldMessage" name="message" rows="5" placeholder="Tell us about your project, timeline, and any specific requirements..."></textarea>
+        <button type="submit" class="contact-form-submit">Start the conversation →</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <span class="success-check">✓</span>
+        <p class="success-title">Opening WhatsApp now...</p>
+        <p class="success-sub">Your details are pre-filled in the message. Just hit send.</p>
+        <p class="success-note" style="margin-top:20px;color:rgba(255,248,231,0.4);">If WhatsApp didn't open automatically:</p>
+        <a href="https://wa.me/918779009398" target="_blank" rel="noopener noreferrer" style="font-family:'DM Sans',sans-serif;font-size:14px;color:#930500;text-align:center;display:block;margin-top:8px;text-decoration:underline;">Tap here to open WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-FOOTER -->
+  <div class="pre-footer">
+    <div class="container">
+      <p class="pre-footer-text">Don't have a website yet? Or have one that's not working hard enough for you?</p>
+      <p class="pre-footer-cta">You're in the right place.</p>
+      <a href="https://wa.me/918779009398?text=Hi%20Shahid%2C%20I%20found%20DopeOrca%20and%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="pre-footer-btn">Let's talk →</a>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -1202,7 +1739,7 @@
         <span class="footer-location">Mumbai, India</span>
         <div class="footer-social">
           <a href="#" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.instagram.com/dopeorca/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </div>
@@ -1243,6 +1780,70 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // CONTACT FORM
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nameEl = document.getElementById('fieldName');
+        const emailEl = document.getElementById('fieldEmail');
+        const businessEl = document.getElementById('fieldBusiness');
+        const countryEl = document.getElementById('fieldCountry');
+        const needEl = document.getElementById('fieldNeed');
+        const budgetEl = document.getElementById('fieldBudget');
+        const messageEl = document.getElementById('fieldMessage');
+
+        const name = nameEl?.value?.trim() || '';
+        const email = emailEl?.value?.trim() || '';
+        const business = businessEl?.value?.trim() || '';
+        const country = countryEl?.value || '';
+        const need = needEl?.value || '';
+        const budget = budgetEl?.value || '';
+        const message = messageEl?.value?.trim() || '';
+
+        // Validate required fields with shake animation
+        let valid = true;
+        [nameEl, emailEl].forEach(el => {
+          el.classList.remove('field-error');
+          if (!el.value.trim()) {
+            void el.offsetWidth;
+            el.classList.add('field-error');
+            setTimeout(() => el.classList.remove('field-error'), 450);
+            valid = false;
+          }
+        });
+        if (!valid) return;
+
+        // Build WhatsApp message with pre-encoded structure and encoded user values
+        const waMessage =
+          'Hi%20Shahid!%20I%20found%20DopeOrca%20and%20I%27d%20like%20to%20discuss%20a%20project.' +
+          '%0A%0A' +
+          '*My%20Details:*' +
+          '%0AName:%20' + encodeURIComponent(name) +
+          '%0AEmail:%20' + encodeURIComponent(email) +
+          '%0ABusiness:%20' + encodeURIComponent(business || 'Not provided') +
+          '%0ACountry:%20' + encodeURIComponent(country || 'Not specified') +
+          '%0A%0A' +
+          '*What%20I%20need:*%20' + encodeURIComponent(need || 'Not specified') +
+          '%0A*Budget%20range:*%20' + encodeURIComponent(budget || 'Not specified') +
+          '%0A%0A' +
+          '*Project%20details:*%0A' + encodeURIComponent(message || 'No additional details');
+
+        const waURL = 'https://wa.me/918779009398?text=' + waMessage;
+
+        // Show success message first, then open WhatsApp
+        contactForm.style.display = 'none';
+        formSuccess.style.display = 'block';
+
+        setTimeout(function() {
+          window.open(waURL, '_blank');
+        }, 600);
+      });
+    }
 
     // SVG DASH LENGTH — recalculate after fonts load for accurate stroke animation
     document.fonts.ready.then(() => {
