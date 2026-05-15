@@ -1389,6 +1389,295 @@
       .contact-form-title { font-size: 32px; }
       .process-subtitle { font-size: 14px; margin-bottom: 40px; }
     }
+
+    /* ── FAQ ── */
+    #faq {
+      background: var(--cream);
+      padding: 120px 0;
+    }
+
+    #faq .section-title {
+      font-size: 52px;
+      color: var(--dark);
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto 16px;
+    }
+
+    .faq-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: var(--sub);
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(26,10,0,0.1);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--dark);
+      transition: color 0.2s ease;
+    }
+
+    .faq-question:hover { color: var(--sangria); }
+    .faq-item.open .faq-question { color: var(--sangria); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+      color: var(--dark);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--sangria);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-answer { max-height: 500px; }
+
+    .faq-answer p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.8;
+      padding-top: 4px;
+      padding-bottom: 20px;
+    }
+
+    .faq-cta {
+      background: rgba(147,5,0,0.04);
+      border: 1px solid rgba(147,5,0,0.12);
+      border-radius: 12px;
+      padding: 32px 40px;
+      max-width: 560px;
+      margin: 48px auto 0;
+      text-align: center;
+    }
+
+    .faq-cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .faq-cta-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .faq-cta-btn {
+      background: var(--sangria);
+      color: var(--cream);
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .faq-cta-btn:hover { background: #7A0400; }
+
+    @media (max-width: 768px) {
+      #faq { padding: 80px 0; }
+      #faq .section-title { font-size: 34px; }
+      .faq-subtitle { font-size: 14px; margin-bottom: 48px; }
+      .faq-question { font-size: 15px; }
+      .faq-cta { padding: 24px 20px; }
+    }
+
+    /* ── TABLET ── */
+    @media (max-width: 1024px) {
+
+      .nav-links { gap: 24px; }
+
+      .case-study { gap: 40px; }
+
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+      .about-grid { gap: 48px; }
+
+      .process-steps { gap: 32px; }
+
+      .faq-item { padding: 20px 0; }
+      .faq-question { font-size: 16px; }
+
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+
+      /* GLOBAL */
+      section { padding: 80px 20px !important; }
+      .container { padding: 0 20px !important; }
+
+      /* NAVBAR */
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      /* HERO CONTENT */
+      .hero-content { padding: 0 24px; text-align: center; }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+      }
+      .hero-buttons a,
+      .hero-buttons button {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+        justify-content: center;
+      }
+
+      /* MARQUEE */
+      .marquee { font-size: 10px; }
+
+      /* WORK */
+      .section-title { font-size: clamp(32px, 8vw, 48px) !important; }
+      .case-study {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 32px;
+      }
+      .case-study.flipped { flex-direction: column !important; }
+      .cs-visual {
+        width: 100% !important;
+        height: 260px !important;
+        border-radius: 10px;
+      }
+      .cs-text { width: 100% !important; }
+      .cs-headline { font-size: clamp(26px, 6vw, 36px) !important; }
+
+      /* SERVICES */
+      .cards-grid { grid-template-columns: 1fr !important; gap: 16px; }
+      .service-card { padding: 28px 24px !important; }
+
+      /* ABOUT */
+      .about-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px;
+      }
+      .about-photo {
+        width: 100% !important;
+        height: 340px !important;
+        border-radius: 10px;
+      }
+      .about-name { font-size: clamp(36px, 8vw, 52px) !important; }
+      .about-stats { flex-direction: row; gap: 12px; }
+      .stat-card { flex: 1; padding: 16px 12px !important; text-align: center; }
+
+      /* PROCESS */
+      .process-steps {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 32px;
+      }
+      .process-step {
+        text-align: left;
+        padding-left: 20px;
+        border-left: 2px solid rgba(147,5,0,0.2);
+      }
+      .process-connector { display: none !important; }
+      .step-number { font-size: 48px !important; }
+
+      /* FAQ */
+      #faq { padding: 80px 20px !important; }
+      .faq-question { font-size: 15px !important; padding-right: 8px; }
+      .faq-answer p { font-size: 14px !important; }
+      .faq-cta { padding: 24px 20px !important; margin: 32px 20px 0 !important; }
+
+      /* CONTACT SECTION A */
+      #contact { padding: 80px 20px !important; text-align: center; }
+      .contact-headline { font-size: clamp(36px, 8vw, 56px) !important; }
+      .contact-buttons { flex-direction: column; align-items: center; gap: 12px; }
+      .contact-buttons a,
+      .contact-buttons button {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* CONTACT FORM SECTION B */
+      #contact-form { padding: 80px 20px !important; }
+      .contact-form-title { font-size: clamp(32px, 7vw, 48px) !important; }
+
+      /* PRE-FOOTER */
+      .pre-footer { padding: 48px 20px !important; }
+
+      /* FOOTER */
+      footer { padding: 24px 20px !important; }
+      .footer-inner {
+        flex-direction: column !important;
+        gap: 12px;
+        text-align: center;
+      }
+
+      /* MOBILE NAV MENU */
+      .mobile-menu { padding: 40px 24px; }
+      .mobile-menu ul a {
+        font-size: 32px !important;
+        padding: 16px 0 !important;
+      }
+
+    }
+
+    /* ── SMALL MOBILE ── */
+    @media (max-width: 390px) {
+
+      .hero-buttons a,
+      .hero-buttons button {
+        font-size: 13px !important;
+        padding: 14px 20px !important;
+      }
+
+      .cs-visual { height: 220px !important; }
+
+      .about-photo { height: 280px !important; }
+
+      .stat-card { padding: 12px 8px !important; }
+      .stat-number { font-size: 32px !important; }
+
+      .faq-question { font-size: 14px !important; }
+
+    }
   </style>
 </head>
 <body>
@@ -1402,6 +1691,7 @@
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -1415,6 +1705,7 @@
       <li><a href="#work" class="mobile-link">Work</a></li>
       <li><a href="#services" class="mobile-link">Services</a></li>
       <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#faq" class="mobile-link">FAQ</a></li>
       <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
   </div>
@@ -1564,9 +1855,11 @@
           <span class="section-label" style="text-align:left">Founder</span>
           <h2 class="about-name">Shahid Khan</h2>
           <p class="about-tagline">Every business has a story worth telling. We make sure the world sees it.</p>
-          <p class="about-para">I started DopeOrca because I kept seeing the same thing — brilliant businesses, incredible people, real results — held back by a website that didn't do them justice. That gap bothered me. So I decided to fix it.</p>
-          <p class="about-para">When you work with DopeOrca, you are not hiring a faceless agency. You are working directly with me — one person who is fully committed to understanding your business, your customers, and what you actually need. Every decision, every pixel, every word on your site gets my personal attention.</p>
-          <p class="about-para">Whether you are just starting out or ready to take things to the next level — if your business is serious, I am serious about representing it properly online.</p>
+          <p class="about-para">Most businesses are exceptional at what they do.<br>Their website just never shows it.</p>
+          <p class="about-para" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3vw,34px);color:#930500;margin:4px 0 24px 0;line-height:1.2;">We exist to close that gap.</p>
+          <p class="about-para">People visit your website before they call you.<br>Before they trust you. Before they choose you.<br>If what they see does not match what you have built — they leave. Quietly. Without telling you why.</p>
+          <p class="about-para">DopeOrca works directly with every client.<br>No handoffs. No layers. No shortcuts.<br>Just serious work that finally makes your business impossible to overlook.</p>
+          <p class="about-para" style="font-family:'DM Sans',sans-serif;font-size:14px;font-style:italic;color:#8A6A50;margin-top:20px;display:block;line-height:1.7;">Because the right website changes everything.</p>
           <div class="about-stats">
             <div class="stat-card">
               <span class="stat-number">2</span>
@@ -1618,6 +1911,146 @@
         </div>
       </div>
       <p class="process-closing reveal">Simple on your end. Serious on ours.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <span class="section-label">Before You Decide</span>
+      <h2 class="section-title">Every question you have —<br>we have already answered it.</h2>
+      <p class="faq-subtitle">No sales talk. No fine print. Just honest answers.</p>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Why does my business actually need a proper website?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Think about the last time you checked out a business before buying from them. You looked them up online. Your customers do the same thing — every single day. If your website does not show up, looks outdated, or does not feel trustworthy, they move on to someone else. A proper website is not a luxury. It is the difference between being chosen and being ignored.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Why should I trust a young agency?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Honestly? Because we have more to prove than anyone. Established agencies have retainers to protect and processes to follow. We have one thing — your result. Every project we take on is treated like our reputation depends on it. Because it does. We do not have the option of delivering average work. And we never will.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I know the quality will actually be good?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Look at what we have already built. Every project on this site was delivered with full attention and real care. We do not use templates. We do not rush. Before we start your project we will spend time understanding your business properly — your customers, your goals, your competitors. The result reflects that. We also do not ask for full payment until you are genuinely happy with the work.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How long does it take to build my website?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Depends on the project. A standard website takes 10 to 18 days. A more complex project with custom systems or dashboards takes 25 to 35 days. We give you a clear timeline before we start and we stick to it. No surprises. No delays without communication. If something changes we tell you immediately.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What if I don't have content or photos ready?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Most of our clients don't — and that is completely fine. We will guide you through exactly what we need. For text content we can help you write it or structure it properly. For photos we can work with what you have, use professional stock imagery, or advise you on a simple shoot. We have never let a missing photo stop a great website from being built.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Do you work with international clients?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — and it is one of our strengths. We work with businesses in UAE, UK, USA, Australia, Canada, Singapore and beyond. Time zone differences are managed through clear communication and regular updates. You will always know exactly where your project stands. Distance has never been a problem for any of our clients.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What happens after my website goes live?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>We do not disappear after launch. You get a handover session where we walk you through everything — how to update content, how to manage your site, what to watch for. We also stay available for follow-up questions in the weeks after launch. If anything needs tweaking we handle it. Your website going live is the beginning, not the end.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Will my website work properly on mobile?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Every single website we build is fully mobile responsive — designed for phones first, then desktops. Over 70% of website visitors are on mobile. If your site does not work perfectly on a phone you are losing more than half your potential clients before they even read your name. Mobile is not optional. It is the default.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What makes DopeOrca different from Fiverr?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>On Fiverr you get a template with your logo dropped in. You get someone who has never spoken to you, does not understand your business, and is optimising for speed — not quality. With DopeOrca you get a website built around your specific business, your customers, and your goals. You get someone who is reachable, accountable, and invested in your result. The price difference is real. So is the difference in what you get.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>I am not sure what I need — where do I start?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Start by messaging us. You do not need a brief, a budget, or a clear idea. Just tell us about your business and what you feel is missing. We will ask the right questions, help you figure out what makes sense, and give you an honest recommendation — even if that means telling you what you do not need. No pressure. No sales pitch. Just a real conversation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is my information and business idea safe with you?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Completely. Everything you share with us stays between us. We do not share client information, project details, or business ideas with anyone. We have worked with businesses across multiple industries and confidentiality is something we take seriously without needing to be asked.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I see the website before it goes live?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — always. You will see design concepts before development starts. You will review the website on a staging link before anything goes live. Nothing gets published without your approval. You are involved at every stage that matters — without being overwhelmed by the parts that do not.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="faq-cta">
+        <p class="faq-cta-title">Still have a question?</p>
+        <p class="faq-cta-sub">Ask us directly — no forms, no waiting.<br>Just a real conversation on WhatsApp.</p>
+        <a href="https://wa.me/918779009398?text=Hi%20Shahid%2C%20I%20have%20a%20question%20about%20DopeOrca." target="_blank" rel="noopener noreferrer" class="faq-cta-btn">Ask on WhatsApp →</a>
+      </div>
+
     </div>
   </section>
 
@@ -1844,6 +2277,20 @@
         }, 600);
       });
     }
+
+    // FAQ ACCORDION
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Open first item by default
+    if (faqItems.length) faqItems[0].classList.add('open');
 
     // SVG DASH LENGTH — recalculate after fonts load for accurate stroke animation
     document.fonts.ready.then(() => {
